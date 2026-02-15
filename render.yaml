@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: go-virtual-rose-garden
+    env: go
+    plan: free
+    buildCommand: |
+      if [ ! -f go.mod ]; then
+        go mod init virtual-rose-garden
+      fi
+      go mod tidy
+      go build -o virtual-rose-garden .
+    startCommand: ./virtual-rose-garden
